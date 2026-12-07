@@ -84,19 +84,19 @@
                 <div class="bg-slate-900/60 border-2 border-slate-950 rounded-2xl p-6 text-center">
                     <p class="text-slate-400 uppercase text-sm mb-2">Savings Balance</p>
                     <h2 id="savingsBalance" class="text-4xl font-playful font-bold text-amber-400">
-                        ₦0
+                        ₦10,000,000
                     </h2>
                 </div>
                 <div class="bg-slate-900/60 border-2 border-slate-950 rounded-2xl p-6 text-center">
                     <p class="text-slate-400 uppercase text-sm mb-2">Loan Balance</p>
                     <h2 id="loanBalance" class="text-4xl font-playful font-bold text-cyan-400">
-                        ₦0
+                        ₦320,000
                     </h2>
                 </div>
                 <div class="bg-slate-900/60 border-2 border-slate-950 rounded-2xl p-6 text-center">
                     <p class="text-slate-400 uppercase text-sm mb-2">Total Deposits</p>
                     <h2 id="depositBalance" class="text-4xl font-playful font-bold text-emerald-400">
-                        ₦0
+                        ₦500,000
                     </h2>
                 </div>
             </div>
@@ -196,35 +196,6 @@
                 });
             });
         });
-
-
-        // Animated Account Balances
-        const balances = [
-            { savings: 250000, loan: 80000, deposits: 560000 },
-            { savings: 540000, loan: 120000, deposits: 950000 },
-            { savings: 980000, loan: 0, deposits: 1800000 }
-        ];
-        const $ = id => document.getElementById(id);
-        const money = v => "₦" + v.toLocaleString();
-
-        function animateNumber(el, target) {
-            const start = Number(el.textContent.replace(/[₦,]/g, "")) || 0;
-            const obj = { value: start };
-            gsap.to(obj, { value: target, duration: 1.4, ease: "power2.out", onUpdate() { el.textContent = money(Math.floor(obj.value)); } });
-        }
-        let currentIndex = 0;
-
-        function updateBalances() {
-            const a = balances[currentIndex];
-            animateNumber($("savingsBalance"), a.savings);
-            animateNumber($("loanBalance"), a.loan);
-            animateNumber($("depositBalance"), a.deposits);
-            currentIndex = (currentIndex + 1) % balances.length;
-        }
-        updateBalances();
-        setInterval(updateBalances, 4000);
-
-        gsap.to(".animated-divider", { backgroundPosition: "300% 0%", duration: 6, repeat: -1, ease: "none" });
 
     });
     </script>
